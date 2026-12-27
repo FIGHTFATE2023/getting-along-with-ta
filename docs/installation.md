@@ -37,7 +37,7 @@ python scripts/package_skill.py install --host claude-code --project 'D:/my-proj
 - `dist/getting-along-with-ta.prompt.md`：包含主入口、全部场景和空白模板。没有文件读取能力时，将完整内容放入宿主支持的指令入口或会话中。先确认上下文能够容纳全文；只粘贴片段不等于完整接入。普通会话指令只在该会话适用，不能保证跨会话记忆或自动激活。
 - `dist/manifest.json`：各源文件及成品的 SHA-256 校验值，行为评测状态明确记为 `not_run`。此处校验仅用于发布文件一致性。
 
-兼容包中的版本号位于文件头顶层，值为字符串 `0.1.0`，同时保留标准包的 `metadata.version`。兼容包内部文件的校验值在清单的 `variants.compatible.files` 中；标准文件的校验值仍在 `files` 中。重新运行 `build` 会同时生成两个 ZIP，避免手动改文件后忘记重新打包。
+兼容包中的版本号是文件头顶层的字符串，由标准包的 `metadata.version` 同步生成。兼容包内部文件的校验值在清单的 `variants.compatible.files` 中；标准文件的校验值仍在 `files` 中。重新运行 `build` 会同时生成两个 ZIP，避免手动改文件后忘记重新打包。
 
 分发文件包括两个 ZIP、完整文本及校验清单。实际偏好、关系记录和个人配置应保存在发布目录之外。
 
@@ -57,7 +57,7 @@ python scripts/package_skill.py install --host claude-code --project 'D:/my-proj
 
 运行 `python -m unittest discover -s tests -v` 检查打包、文件完整性、个人文件拒收、安装幂等及不覆盖已有修改。该测试不评估语言模型判断。
 
-`tests/regression-cases.md` 保留原 26 条案例；`tests/host-adaptation-cases.md` 增加宿主与隐私案例。每个拟支持的宿主和模型需要保留实际输入、输出、版本及判定，特别覆盖高风险场景、反例和降级能力。没有实测记录的宿主不宣称已兼容。
+`tests/regression-cases.md` 包含 36 条关系与多轮案例；`tests/host-adaptation-cases.md` 包含 16 条宿主与隐私案例。每个拟支持的宿主和模型需要保留实际输入、输出、版本及判定，特别覆盖高风险场景、反例和降级能力。没有实测记录的宿主不宣称已兼容。
 
 官方格式与平台说明：
 

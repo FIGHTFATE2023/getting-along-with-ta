@@ -1,33 +1,33 @@
 {
   "skill": "getting-along-with-ta",
   "format_version": 1,
-  "skill_version": "0.1.0",
+  "skill_version": "0.1.1",
   "files": {
-    "SKILL.md": "a4a06651be196c054d26448d4e74b20148b516a46e4c7751d0fc9c1255c1a3ae",
+    "SKILL.md": "836a342f44fc039e5171660370e67ca2521c9877d62f23b3ba9ac097b6c45aee",
     "agents/openai.yaml": "5a12102f1203dd080ed2e0d75f4ec40081a653c6b244921fe9b93f1d64dfc266",
     "assets/personal-preferences.template.md": "0a065df7ee22db41fbbe3ca00505a2b441eabc1170ee41166a27a5af2d6adc95",
-    "references/scene-recognition.md": "df3c80ef8689e5fbb2229ba827dbe6713177c9b81607e7762df4e4a153a8aa0a",
-    "references/partner.md": "ed3cb9913f28b5c48967d01cb984d1bb31e9ce7e41f6b2c2eac034ec8cbd5d90",
-    "references/family.md": "ed137cf48ad6f1e0e0d27b1c23d546cb7046aa3944e337a3434734b29bc2f6ad",
+    "references/scene-recognition.md": "5daabe2e4e17c010e2c3ab1e296a9503a89ebc8fc07834cd191d05758017bbd9",
+    "references/partner.md": "214405c5e1b682067dc19cbdd1a421eee45e18e6a7a5f39a15a1976432fee231",
+    "references/family.md": "7e4c77a0535f711fcd04655dd8059013097eccd1c7de01424e2be14a55bdbaab",
     "references/friend-colleague.md": "f008704c2ded0d0b093de1c96c49390fe5101b0ac91aa0bbe19f496a8f8305a3",
     "references/boss-client.md": "01d2aff289b0724521484f92ea7357e64701d6d90d5266d1b5ffbc692336c3ab",
     "references/hostile.md": "66471acc9f8381fcb1274ac5fe757dfa661eab015a3d456c5bd6f6b64bc1c962"
   },
   "artifacts": {
-    "getting-along-with-ta.zip": "34e85c066327af0a3cfb02c75d96462be98b7a9ee7ec9fd03df58dbfaaae647c",
-    "getting-along-with-ta.compatible.zip": "40a456f24ca3d3c5f1c8e127389e31d27c753a63ad298b56c45bcc333bd80c29",
-    "getting-along-with-ta.prompt.md": "011c801e0d2d99b8a85c19e6ad92dcd19d81ffc45acfef30b8dfae70f981a09d"
+    "getting-along-with-ta.zip": "03a49453a3c9f1205cb21b957d094ed3e767cd1c7a1d0f3bfda0a95771294118",
+    "getting-along-with-ta.compatible.zip": "1f87d99d3797886d153a5bcda5dd54750890469a99bd2691cafb7f48473bb707",
+    "getting-along-with-ta.prompt.md": "7070ccc621840f3cec836040bb9e2913d40bc8d91106c201f110401e3e275edb"
   },
   "variants": {
     "compatible": {
       "archive": "getting-along-with-ta.compatible.zip",
       "files": {
-        "SKILL.md": "6bd492adaefb7491722973b2a7e8c059feefba3a70f493745dbe8e6a30f08fdb",
+        "SKILL.md": "8a0b5ca4026407fa8ed1344dadd6d050e3bc4c4fd741ecb3c1c7ad4aa8ca7d63",
         "agents/openai.yaml": "5a12102f1203dd080ed2e0d75f4ec40081a653c6b244921fe9b93f1d64dfc266",
         "assets/personal-preferences.template.md": "0a065df7ee22db41fbbe3ca00505a2b441eabc1170ee41166a27a5af2d6adc95",
-        "references/scene-recognition.md": "df3c80ef8689e5fbb2229ba827dbe6713177c9b81607e7762df4e4a153a8aa0a",
-        "references/partner.md": "ed3cb9913f28b5c48967d01cb984d1bb31e9ce7e41f6b2c2eac034ec8cbd5d90",
-        "references/family.md": "ed137cf48ad6f1e0e0d27b1c23d546cb7046aa3944e337a3434734b29bc2f6ad",
+        "references/scene-recognition.md": "5daabe2e4e17c010e2c3ab1e296a9503a89ebc8fc07834cd191d05758017bbd9",
+        "references/partner.md": "214405c5e1b682067dc19cbdd1a421eee45e18e6a7a5f39a15a1976432fee231",
+        "references/family.md": "7e4c77a0535f711fcd04655dd8059013097eccd1c7de01424e2be14a55bdbaab",
         "references/friend-colleague.md": "f008704c2ded0d0b093de1c96c49390fe5101b0ac91aa0bbe19f496a8f8305a3",
         "references/boss-client.md": "01d2aff289b0724521484f92ea7357e64701d6d90d5266d1b5ffbc692336c3ab",
         "references/hostile.md": "66471acc9f8381fcb1274ac5fe757dfa661eab015a3d456c5bd6f6b64bc1c962"

@@ -49,7 +49,8 @@ class PackagingTests(unittest.TestCase):
             for key in ("version", "display_name", "display_name_en", "description_zh", "description_en"):
                 self.assertIsInstance(fields[key], str)
                 self.assertTrue(fields[key].strip())
-            self.assertEqual(fields["version"], "0.1.0")
+            expected_version = module.parse_entry((self.package / "SKILL.md").read_text(encoding="utf-8"))[0]["metadata"]["version"]
+            self.assertEqual(fields["version"], expected_version)
             self.assertEqual(fields["display_name"], "如何与 Ta 相处")
             original_body = (self.package / "SKILL.md").read_text(encoding="utf-8").partition("\n---\n")[2]
             self.assertEqual(entry.partition("\n---\n")[2], original_body)
@@ -146,11 +147,12 @@ class PackagingTests(unittest.TestCase):
     def test_invalid_yaml_and_metadata_types_are_rejected(self):
         path = self.package / "SKILL.md"
         original = path.read_text(encoding="utf-8")
+        current_version = module.parse_entry(original)[0]["metadata"]["version"]
         variants = (
             original.replace("metadata:\n", "metadata: [\n"),
             original.replace("metadata:\n", "name: other\nmetadata:\n"),
             original.replace("description: ", "description: \nignored: ", 1),
-            original.replace('version: "0.1.0"', 'version: 12'),
+            original.replace('version: "' + current_version + '"', 'version: 12'),
         )
         for variant in variants:
             with self.subTest(variant=variant[:80]):
