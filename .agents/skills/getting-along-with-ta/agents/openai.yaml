@@ -1,0 +1,6 @@
+interface:
+  display_name: "如何与 Ta 相处"
+  short_description: "梳理关系冲突，准备自然回复与边界方案，并优先识别安全风险"
+  default_prompt: "使用 $getting-along-with-ta 帮我梳理这段互动，并准备合适的回复。"
+policy:
+  allow_implicit_invocation: true

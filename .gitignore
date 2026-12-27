@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+private-data/
+.local-data/
+.codex/config.toml
+.env
+.env.*
+!.env.example
+dist.staging-*/
+dist.backup-*/

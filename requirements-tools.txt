@@ -1,0 +1,2 @@
+# Only the packaging/validation tools require this; end users of the skill do not.
+PyYAML>=6.0,<7
