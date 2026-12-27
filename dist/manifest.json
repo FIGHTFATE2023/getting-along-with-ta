@@ -15,7 +15,31 @@
   },
   "artifacts": {
     "getting-along-with-ta.zip": "54a3093e5f7c32c29b2226233cb711a6ffca63a2c4ae87d3c575cb3131b13f6e",
+    "getting-along-with-ta.compatible.zip": "f6c14a449f9d7ee8c343d3c9627805b54b0c53c9e80ff80aac7e836fb6d64bf1",
     "getting-along-with-ta.prompt.md": "5b2a171e3b2c233c065c1bfa4bfa9c0c770a91f7dd09594d55a59fcc64507e2e"
+  },
+  "variants": {
+    "compatible": {
+      "archive": "getting-along-with-ta.compatible.zip",
+      "files": {
+        "SKILL.md": "161a45593bdd86b68b33a0233df0aea4f9b77a1ea5da2bef146543fb638e11e6",
+        "agents/openai.yaml": "5a12102f1203dd080ed2e0d75f4ec40081a653c6b244921fe9b93f1d64dfc266",
+        "assets/personal-preferences.template.md": "0a065df7ee22db41fbbe3ca00505a2b441eabc1170ee41166a27a5af2d6adc95",
+        "references/scene-recognition.md": "df3c80ef8689e5fbb2229ba827dbe6713177c9b81607e7762df4e4a153a8aa0a",
+        "references/partner.md": "ed3cb9913f28b5c48967d01cb984d1bb31e9ce7e41f6b2c2eac034ec8cbd5d90",
+        "references/family.md": "ed137cf48ad6f1e0e0d27b1c23d546cb7046aa3944e337a3434734b29bc2f6ad",
+        "references/friend-colleague.md": "f008704c2ded0d0b093de1c96c49390fe5101b0ac91aa0bbe19f496a8f8305a3",
+        "references/boss-client.md": "01d2aff289b0724521484f92ea7357e64701d6d90d5266d1b5ffbc692336c3ab",
+        "references/hostile.md": "66471acc9f8381fcb1274ac5fe757dfa661eab015a3d456c5bd6f6b64bc1c962"
+      },
+      "required_frontmatter": [
+        "version",
+        "display_name",
+        "display_name_en",
+        "description_zh",
+        "description_en"
+      ]
+    }
   },
   "behavioral_evaluation": "not_run"
 }

@@ -38,6 +38,56 @@ class PackagingTests(unittest.TestCase):
             module.build(self.package, self.root / "out")
         self.assertFalse((self.root / "out").exists())
 
+    def test_compatible_archive_has_required_root_fields_and_unchanged_body(self):
+        output = self.root / "out"
+        manifest = module.build(self.package, output)
+        with zipfile.ZipFile(output / module.COMPATIBLE_ARCHIVE) as archive:
+            self.assertEqual(set(archive.namelist()), {module.NAME + "/" + p for p in module.FILES})
+            entry = archive.read(module.NAME + "/SKILL.md").decode("utf-8")
+            # Parse directly as the reported importer would, without our validator.
+            fields = module.yaml.safe_load(entry.split("---\n", 2)[1])
+            for key in ("version", "display_name", "display_name_en", "description_zh", "description_en"):
+                self.assertIsInstance(fields[key], str)
+                self.assertTrue(fields[key].strip())
+            self.assertEqual(fields["version"], "0.1.0")
+            self.assertEqual(fields["display_name"], "如何与 Ta 相处")
+            original_body = (self.package / "SKILL.md").read_text(encoding="utf-8").partition("\n---\n")[2]
+            self.assertEqual(entry.partition("\n---\n")[2], original_body)
+            for relative in module.FILES:
+                data = archive.read(module.NAME + "/" + relative)
+                self.assertEqual(hashlib.sha256(data).hexdigest(), manifest["variants"]["compatible"]["files"][relative])
+                if relative != "SKILL.md":
+                    self.assertEqual(data, (self.package / relative).read_bytes())
+
+    def test_each_missing_importer_field_is_rejected(self):
+        original, body = module.parse_entry(module.compatible_entry(self.package).decode("utf-8"))
+        for key in module.IMPORTER_FIELDS:
+            with self.subTest(key=key):
+                fields = dict(original)
+                del fields[key]
+                entry = "---\n" + module.yaml.safe_dump(fields, allow_unicode=True) + "---\n" + body
+                with self.assertRaisesRegex(ValueError, key):
+                    module.validate_compatible_entry(entry)
+
+    def test_invalid_importer_values_are_rejected(self):
+        original, body = module.parse_entry(module.compatible_entry(self.package).decode("utf-8"))
+        for key, value in (("version", 1), ("version", "bad"), ("version", "9.0.0"), ("display_name", " "), ("description_en", []), ("description_zh", "different")):
+            with self.subTest(key=key, value=value):
+                fields = dict(original)
+                fields[key] = value
+                entry = "---\n" + module.yaml.safe_dump(fields, allow_unicode=True) + "---\n" + body
+                with self.assertRaises(ValueError):
+                    module.validate_compatible_entry(entry)
+
+    def test_standard_entry_does_not_acquire_importer_specific_fields(self):
+        output = self.root / "out"
+        module.build(self.package, output)
+        with zipfile.ZipFile(output / (module.NAME + ".zip")) as archive:
+            entry = archive.read(module.NAME + "/SKILL.md").decode("utf-8")
+            metadata, body = module.parse_entry(entry)
+            self.assertFalse(set(module.IMPORTER_FIELDS) & set(metadata))
+            self.assertEqual(entry.encode("utf-8"), (self.package / "SKILL.md").read_bytes())
+
     def test_broken_reference_is_rejected(self):
         (self.package / "references/partner.md").unlink()
         with self.assertRaises(ValueError):

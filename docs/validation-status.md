@@ -2,7 +2,7 @@
 
 ## 已执行的工程验证
 
-- `python -m unittest discover -s tests -v`：18 项通过，本次修复后的执行耗时 4.225 秒。
+- `python -m unittest discover -s tests -v`：22 项通过，本次兼容包修复后的执行耗时 5.738 秒。
 - skill-creator 的 `quick_validate.py skills/getting-along-with-ta`：返回 `Skill is valid!`。
 - `package_skill.py build`：生成 ZIP、完整文本版与校验清单。
 - `package_skill.py install --host codex`：已复制到当前项目 `.agents/skills/getting-along-with-ta/`。
@@ -18,6 +18,8 @@
 - 输出目录包含其他文件时拒绝替换；安装复制失败时不留下可被发现的半份 skill。
 
 打包工具新增 PyYAML 依赖，见 `requirements-tools.txt`；skill 内容本身无此运行依赖。该修复仅涉及发布工具及测试，关系处理规则未变。
+
+另新增 4 项兼容导出测试：从实际 ZIP 中独立解析并检查五个顶层必填字段；逐项缺字段时拒绝；错误类型、空值或版本不一致时拒绝；确认标准包不被扩展字段污染。兼容包的规则正文及其他文件与标准源保持一致，ZIP 内文件及成品校验值也已纳入检查。这些测试对应用户提供的五项解析报错，没有实际运行该未知导入器，不能据此宣称完整接入已通过。
 
 ## 行为验证的范围
 

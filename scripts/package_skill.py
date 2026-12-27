@@ -20,7 +20,9 @@ FILES = (
     "references/scene-recognition.md", "references/partner.md", "references/family.md",
     "references/friend-colleague.md", "references/boss-client.md", "references/hostile.md",
 )
-ARTIFACTS = (NAME + ".zip", NAME + ".prompt.md", "manifest.json")
+COMPATIBLE_ARCHIVE = NAME + ".compatible.zip"
+ARTIFACTS = (NAME + ".zip", COMPATIBLE_ARCHIVE, NAME + ".prompt.md", "manifest.json")
+IMPORTER_FIELDS = ("version", "display_name", "display_name_en", "description_zh", "description_en")
 
 
 class UniqueSafeLoader(yaml.SafeLoader):
@@ -70,6 +72,35 @@ def parse_entry(entry):
 
 def inline_links(text):
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda match: match.group(1), text)
+
+
+def validate_compatible_entry(entry):
+    metadata, body = parse_entry(entry)
+    for key in IMPORTER_FIELDS:
+        if not isinstance(metadata.get(key), str) or not metadata[key].strip():
+            raise ValueError(f"Importer requires a nonempty top-level string: {key}")
+    if not re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?", metadata["version"]):
+        raise ValueError("Importer version must be a semantic version string")
+    if metadata["version"] != metadata.get("metadata", {}).get("version"):
+        raise ValueError("Top-level and standard metadata versions differ")
+    if metadata["description_zh"] != metadata["description"]:
+        raise ValueError("Chinese and standard descriptions differ")
+    return metadata, body
+
+
+def compatible_entry(package):
+    metadata, body = parse_entry((package / "SKILL.md").read_text(encoding="utf-8"))
+    ui = load_mapping((package / "agents/openai.yaml").read_text(encoding="utf-8"), "agents/openai.yaml")
+    metadata.update({
+        "version": metadata.get("metadata", {}).get("version"),
+        "display_name": ui.get("interface", {}).get("display_name"),
+        "display_name_en": "Getting Along with Ta",
+        "description_zh": metadata["description"],
+        "description_en": "Help users navigate relationships with partners, family, friends, colleagues, managers, or clients; draft replies, express needs, set boundaries, and assess conflicts with safety first.",
+    })
+    entry = "---\n" + yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False, width=1000) + "---\n" + body
+    validate_compatible_entry(entry)
+    return entry.encode("utf-8")
 
 
 def publish_directory(staging, destination):
@@ -131,10 +162,18 @@ def validate(package):
 
 
 def write_release(package, output):
+    adapted_entry = compatible_entry(package)
     archive = output / (NAME + ".zip")
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zipped:
         for relative in FILES:
             zipped.write(package / relative, NAME + "/" + relative)
+    compatible = output / COMPATIBLE_ARCHIVE
+    compatible_files = {}
+    with zipfile.ZipFile(compatible, "w", zipfile.ZIP_DEFLATED) as zipped:
+        for relative in FILES:
+            data = adapted_entry if relative == "SKILL.md" else (package / relative).read_bytes()
+            zipped.writestr(NAME + "/" + relative, data)
+            compatible_files[relative] = hashlib.sha256(data).hexdigest()
     # Expand every local link so a file-less host never needs missing references.
     sections = ["# 如何与 Ta 相处：完整文本接入版\n\n将本文件作为完整指令提供给可容纳其长度的宿主。主入口和全部场景参考已内嵌，读取配套文件的步骤视为完成；按当前问题选用所需场景，不要求文件工具。规则随主入口生效。模板不是实际偏好；默认仅本次会话使用信息。\n"]
     metadata, entry = parse_entry((package / "SKILL.md").read_text(encoding="utf-8"))
@@ -148,7 +187,8 @@ def write_release(package, output):
     manifest = {
         "skill": NAME, "format_version": 1, "skill_version": metadata.get("metadata", {}).get("version"),
         "files": {p: hashlib.sha256((package / p).read_bytes()).hexdigest() for p in FILES},
-        "artifacts": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (archive, prompt)},
+        "artifacts": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (archive, compatible, prompt)},
+        "variants": {"compatible": {"archive": COMPATIBLE_ARCHIVE, "files": compatible_files, "required_frontmatter": list(IMPORTER_FIELDS)}},
         "behavioral_evaluation": "not_run",
     }
     (output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
