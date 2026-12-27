@@ -1,20 +1,20 @@
-# Headroom 接入说明
+# 可选的 Headroom 接入
 
-本项目使用 Codex 的项目级 MCP 配置 `.codex/config.toml`。该配置沿用本机已安装的 Headroom 0.46.0 和正在运行的代理 `http://127.0.0.1:18787`。在本项目中开启新的 Codex 会话时加载配置；当前会话已有同名全局 MCP 工具可用。
+Headroom 用于开发过程中按需处理较长的工具输出。它不是使用关系沟通 skill 的前提，也不随安装包启用。
 
-## 可用工具
+## 本地配置
 
-| 工具 | 用途 |
-| --- | --- |
-| `headroom_compress` | 处理长文本，并返回供原文取回使用的 hash |
-| `headroom_retrieve` | 按 hash 取回已保存的完整内容 |
-| `headroom_stats` | 查看运行模式及实际节省量 |
+需要使用时，安装 Headroom 及其 MCP、代理依赖，再参考 [.codex/config.example.toml](../.codex/config.example.toml) 创建本地 `.codex/config.toml`。本地配置不纳入版本控制。
 
-不同客户端可能显示带有 `mcp__headroom__` 前缀的工具名。
+示例使用 `headroom` 命令和 `http://127.0.0.1:18787`。请根据实际可执行文件位置、代理地址和端口调整，避免重复启动已运行的代理。由客户端启动 MCP 服务 `headroom mcp serve`。
 
-## 检查与启动
+可在独立终端运行代理：
 
-在 PowerShell 中检查版本和代理健康状态：
+```powershell
+headroom proxy --host 127.0.0.1 --port 18787
+```
+
+检查版本与健康状态：
 
 ```powershell
 headroom --version
@@ -22,24 +22,16 @@ Invoke-RestMethod -Uri 'http://127.0.0.1:18787/health' -TimeoutSec 5 |
     Select-Object service, status, ready, version
 ```
 
-代理未启动时，可在独立终端中运行以下命令，并保持终端运行：
+## 使用与验证
 
-```powershell
-headroom proxy --host 127.0.0.1 --port 18787
-```
+| 工具 | 用途 |
+| --- | --- |
+| `headroom_compress` | 按需处理长文本，返回供取回原文使用的 hash |
+| `headroom_retrieve` | 按 hash 取回原文 |
+| `headroom_stats` | 查看运行模式和实际节省量 |
 
-代理已运行时直接复用。MCP 的 `headroom mcp serve` 由 Codex 启动。
+连接后，可用合成文本验证处理与原文取回是否一致。`router:noop` 或 `tokens_saved = 0` 表示该次未节省 token。缓存 hash 不作为文件备份；精确修改前仍应读取完整原文。
 
-在新会话中调用 `headroom_stats` 验证工具连接；用合成文本调用 `headroom_compress`，再将返回的 hash 传入 `headroom_retrieve`，比对 `original_content` 与输入是否一致。
+仅配置 MCP 工具不代表所有模型请求都已通过代理。客户端无法提供这些工具时，继续使用文件读取和定向搜索即可。
 
-## 当前模式与范围
-
-2026-12-26 检查时，代理健康状态为 `healthy`，运行模式为 `cache`。一次合成文本测试返回 `router:noop`，原始及处理后的 token 数均为 3507，节省量为 0；这表示该次调用保存了原文，但没有缩短文本。实际节省量以每次工具返回值为准。
-
-本接入提供按需 MCP 工具，不代表所有模型请求都已通过代理自动压缩。没有配置模型 API 路由。
-
-## 换机配置
-
-`.codex/config.toml` 中的可执行文件路径对应当前 Windows 账号。换机后先安装 Headroom 的 MCP 与代理依赖，再将 `command` 改为新机器上 `Get-Command headroom` 返回的路径；代理端口变更时同步更新 `HEADROOM_PROXY_URL`。
-
-官方 CLI 文档：<https://github.com/headroomlabs-ai/headroom/blob/main/wiki/cli.md>
+CLI 参数以安装版本为准，参考 [官方文档](https://github.com/headroomlabs-ai/headroom/blob/main/wiki/cli.md)。

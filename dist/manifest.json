@@ -3,7 +3,7 @@
   "format_version": 1,
   "skill_version": "0.1.0",
   "files": {
-    "SKILL.md": "2d586e998f4128a1e27b8eade2c6843120c2b0e21b3e1e48e1c2db20a446abac",
+    "SKILL.md": "a4a06651be196c054d26448d4e74b20148b516a46e4c7751d0fc9c1255c1a3ae",
     "agents/openai.yaml": "5a12102f1203dd080ed2e0d75f4ec40081a653c6b244921fe9b93f1d64dfc266",
     "assets/personal-preferences.template.md": "0a065df7ee22db41fbbe3ca00505a2b441eabc1170ee41166a27a5af2d6adc95",
     "references/scene-recognition.md": "df3c80ef8689e5fbb2229ba827dbe6713177c9b81607e7762df4e4a153a8aa0a",
@@ -14,15 +14,15 @@
     "references/hostile.md": "66471acc9f8381fcb1274ac5fe757dfa661eab015a3d456c5bd6f6b64bc1c962"
   },
   "artifacts": {
-    "getting-along-with-ta.zip": "54a3093e5f7c32c29b2226233cb711a6ffca63a2c4ae87d3c575cb3131b13f6e",
-    "getting-along-with-ta.compatible.zip": "f6c14a449f9d7ee8c343d3c9627805b54b0c53c9e80ff80aac7e836fb6d64bf1",
-    "getting-along-with-ta.prompt.md": "5b2a171e3b2c233c065c1bfa4bfa9c0c770a91f7dd09594d55a59fcc64507e2e"
+    "getting-along-with-ta.zip": "34e85c066327af0a3cfb02c75d96462be98b7a9ee7ec9fd03df58dbfaaae647c",
+    "getting-along-with-ta.compatible.zip": "40a456f24ca3d3c5f1c8e127389e31d27c753a63ad298b56c45bcc333bd80c29",
+    "getting-along-with-ta.prompt.md": "011c801e0d2d99b8a85c19e6ad92dcd19d81ffc45acfef30b8dfae70f981a09d"
   },
   "variants": {
     "compatible": {
       "archive": "getting-along-with-ta.compatible.zip",
       "files": {
-        "SKILL.md": "161a45593bdd86b68b33a0233df0aea4f9b77a1ea5da2bef146543fb638e11e6",
+        "SKILL.md": "6bd492adaefb7491722973b2a7e8c059feefba3a70f493745dbe8e6a30f08fdb",
         "agents/openai.yaml": "5a12102f1203dd080ed2e0d75f4ec40081a653c6b244921fe9b93f1d64dfc266",
         "assets/personal-preferences.template.md": "0a065df7ee22db41fbbe3ca00505a2b441eabc1170ee41166a27a5af2d6adc95",
         "references/scene-recognition.md": "df3c80ef8689e5fbb2229ba827dbe6713177c9b81607e7762df4e4a153a8aa0a",
