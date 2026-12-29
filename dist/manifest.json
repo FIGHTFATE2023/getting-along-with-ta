@@ -1,9 +1,10 @@
 {
   "skill": "getting-along-with-ta",
   "format_version": 1,
-  "skill_version": "0.1.1",
+  "skill_version": "0.1.2",
   "files": {
-    "SKILL.md": "836a342f44fc039e5171660370e67ca2521c9877d62f23b3ba9ac097b6c45aee",
+    "SKILL.md": "af36e735f8034314640bcdb624bf7a546af47455690846d0f3fc653160f78348",
+    "DISCLAIMER.md": "b8888208ecfafcb178b7cb256fa18e852866d00ad862b1d8cb54c8a0622941ed",
     "agents/openai.yaml": "5a12102f1203dd080ed2e0d75f4ec40081a653c6b244921fe9b93f1d64dfc266",
     "assets/personal-preferences.template.md": "0a065df7ee22db41fbbe3ca00505a2b441eabc1170ee41166a27a5af2d6adc95",
     "references/scene-recognition.md": "5daabe2e4e17c010e2c3ab1e296a9503a89ebc8fc07834cd191d05758017bbd9",
@@ -14,15 +15,16 @@
     "references/hostile.md": "66471acc9f8381fcb1274ac5fe757dfa661eab015a3d456c5bd6f6b64bc1c962"
   },
   "artifacts": {
-    "getting-along-with-ta.zip": "03a49453a3c9f1205cb21b957d094ed3e767cd1c7a1d0f3bfda0a95771294118",
-    "getting-along-with-ta.compatible.zip": "1f87d99d3797886d153a5bcda5dd54750890469a99bd2691cafb7f48473bb707",
-    "getting-along-with-ta.prompt.md": "7070ccc621840f3cec836040bb9e2913d40bc8d91106c201f110401e3e275edb"
+    "getting-along-with-ta.zip": "f5bdd938efcf05590c87247a727f73f7997391e3bdbbb249ea5def427c430859",
+    "getting-along-with-ta.compatible.zip": "16b5c2340b732048fe81b5e735d89056b3331f30fd8701a642a0571be48118c3",
+    "getting-along-with-ta.prompt.md": "1f00e48927356915cfa7807829deb31e6cec7ceac28c33f75f639d6dd730ada9"
   },
   "variants": {
     "compatible": {
       "archive": "getting-along-with-ta.compatible.zip",
       "files": {
-        "SKILL.md": "8a0b5ca4026407fa8ed1344dadd6d050e3bc4c4fd741ecb3c1c7ad4aa8ca7d63",
+        "SKILL.md": "39539defb465740ec1dbdae17492bfba0321e9c8deb931179cbde8db29d30ce1",
+        "DISCLAIMER.md": "b8888208ecfafcb178b7cb256fa18e852866d00ad862b1d8cb54c8a0622941ed",
         "agents/openai.yaml": "5a12102f1203dd080ed2e0d75f4ec40081a653c6b244921fe9b93f1d64dfc266",
         "assets/personal-preferences.template.md": "0a065df7ee22db41fbbe3ca00505a2b441eabc1170ee41166a27a5af2d6adc95",
         "references/scene-recognition.md": "5daabe2e4e17c010e2c3ab1e296a9503a89ebc8fc07834cd191d05758017bbd9",

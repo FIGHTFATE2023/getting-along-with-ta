@@ -32,6 +32,23 @@ class PackagingTests(unittest.TestCase):
                 self.assertEqual(archive.read(module.NAME + "/" + relative), (self.package / relative).read_bytes())
         self.assertEqual(manifest["behavioral_evaluation"], "not_run")
 
+    def test_disclaimer_is_identical_in_all_distribution_forms(self):
+        expected = (self.package / "DISCLAIMER.md").read_bytes()
+        self.assertEqual(expected, (ROOT / "DISCLAIMER.md").read_bytes())
+        output = self.root / "out"
+        module.build(self.package, output)
+        for filename in (module.NAME + ".zip", module.COMPATIBLE_ARCHIVE):
+            with zipfile.ZipFile(output / filename) as archive:
+                self.assertEqual(archive.read(module.NAME + "/DISCLAIMER.md"), expected)
+        prompt = (output / (module.NAME + ".prompt.md")).read_text(encoding="utf-8")
+        self.assertIn(expected.decode("utf-8").strip(), prompt)
+
+    def test_missing_disclaimer_prevents_publication(self):
+        (self.package / "DISCLAIMER.md").unlink()
+        with self.assertRaises(ValueError):
+            module.build(self.package, self.root / "out")
+        self.assertFalse((self.root / "out").exists())
+
     def test_private_file_cannot_enter_release(self):
         (self.package / "personal-preferences.md").write_text("private sentinel", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "unexpected"):

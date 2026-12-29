@@ -8,3 +8,4 @@ private-data/
 !.env.example
 dist.staging-*/
 dist.backup-*/
+exports/

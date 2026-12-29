@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = "getting-along-with-ta"
 # Explicit publication list: unexpected files fail closed, including private data.
 FILES = (
-    "SKILL.md", "agents/openai.yaml", "assets/personal-preferences.template.md",
+    "SKILL.md", "DISCLAIMER.md", "agents/openai.yaml", "assets/personal-preferences.template.md",
     "references/scene-recognition.md", "references/partner.md", "references/family.md",
     "references/friend-colleague.md", "references/boss-client.md", "references/hostile.md",
 )
@@ -179,7 +179,7 @@ def write_release(package, output):
     metadata, entry = parse_entry((package / "SKILL.md").read_text(encoding="utf-8"))
     sections.append(inline_links(entry))
     for relative in FILES:
-        if relative.startswith("references/") or relative.startswith("assets/"):
+        if relative == "DISCLAIMER.md" or relative.startswith("references/") or relative.startswith("assets/"):
             text = (package / relative).read_text(encoding="utf-8")
             sections.append(inline_links(text))
     prompt = output / (NAME + ".prompt.md")
