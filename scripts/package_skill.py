@@ -21,8 +21,20 @@ FILES = (
     "references/friend-colleague.md", "references/boss-client.md", "references/hostile.md",
 )
 COMPATIBLE_ARCHIVE = NAME + ".compatible.zip"
-ARTIFACTS = (NAME + ".zip", COMPATIBLE_ARCHIVE, NAME + ".prompt.md", "manifest.json")
-IMPORTER_FIELDS = ("version", "display_name", "display_name_en", "description_zh", "description_en")
+IMPORT_ARCHIVE = NAME + ".import.zip"
+ARTIFACTS = (NAME + ".zip", COMPATIBLE_ARCHIVE, IMPORT_ARCHIVE, NAME + ".prompt.md", "manifest.json")
+IMPORTER_FIELDS = ("version", "display_name", "display_name_en", "description_zh", "description_en", "author")
+AUTHORS = "南旭燊、南嘉燚"
+EXAMPLES_ZH = (
+    "帮我把这段催促加班的消息改写成既拒绝又不伤和气的回复",
+    "和家人因作息与开销起了争执，帮我理清分歧并准备一段开口的话",
+    "客户反复改需求还催进度，帮我列出边界和下一步沟通要点",
+)
+EXAMPLES_EN = (
+    "Rewrite this late-night overtime request into a polite but firm decline",
+    "I argued with my family about household habits; help me sort out what each side cares about and draft a calm opener",
+    "A client keeps changing scope and pushing deadlines; help me set boundaries and list the next steps",
+)
 
 
 class UniqueSafeLoader(yaml.SafeLoader):
@@ -97,6 +109,9 @@ def compatible_entry(package):
         "display_name_en": "Getting Along with Ta",
         "description_zh": metadata["description"],
         "description_en": "Help users navigate relationships with partners, family, friends, colleagues, managers, or clients; draft replies, express needs, set boundaries, and assess conflicts with safety first.",
+        "author": AUTHORS,
+        "examples_zh": list(EXAMPLES_ZH),
+        "examples_en": list(EXAMPLES_EN),
     })
     entry = "---\n" + yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False, width=1000) + "---\n" + body
     validate_compatible_entry(entry)
@@ -174,6 +189,12 @@ def write_release(package, output):
             data = adapted_entry if relative == "SKILL.md" else (package / relative).read_bytes()
             zipped.writestr(NAME + "/" + relative, data)
             compatible_files[relative] = hashlib.sha256(data).hexdigest()
+    # Some importers only inspect SKILL.md directly at the archive/repository root.
+    root_import = output / IMPORT_ARCHIVE
+    with zipfile.ZipFile(root_import, "w", zipfile.ZIP_DEFLATED) as zipped:
+        for relative in FILES:
+            data = adapted_entry if relative == "SKILL.md" else (package / relative).read_bytes()
+            zipped.writestr(relative, data)
     # Expand every local link so a file-less host never needs missing references.
     sections = ["# 如何与 Ta 相处：完整文本接入版\n\n将本文件作为完整指令提供给可容纳其长度的宿主。主入口和全部场景参考已内嵌，读取配套文件的步骤视为完成；按当前问题选用所需场景，不要求文件工具。规则随主入口生效。模板不是实际偏好；默认仅本次会话使用信息。\n"]
     metadata, entry = parse_entry((package / "SKILL.md").read_text(encoding="utf-8"))
@@ -187,8 +208,11 @@ def write_release(package, output):
     manifest = {
         "skill": NAME, "format_version": 1, "skill_version": metadata.get("metadata", {}).get("version"),
         "files": {p: hashlib.sha256((package / p).read_bytes()).hexdigest() for p in FILES},
-        "artifacts": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (archive, compatible, prompt)},
-        "variants": {"compatible": {"archive": COMPATIBLE_ARCHIVE, "files": compatible_files, "required_frontmatter": list(IMPORTER_FIELDS)}},
+        "artifacts": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (archive, compatible, root_import, prompt)},
+        "variants": {
+            "compatible": {"archive": COMPATIBLE_ARCHIVE, "files": compatible_files, "required_frontmatter": list(IMPORTER_FIELDS)},
+            "root_import": {"archive": IMPORT_ARCHIVE, "layout": "root", "files": compatible_files, "required_frontmatter": list(IMPORTER_FIELDS)},
+        },
         "behavioral_evaluation": "not_run",
     }
     (output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

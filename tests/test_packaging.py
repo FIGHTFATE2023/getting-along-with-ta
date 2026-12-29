@@ -77,6 +77,31 @@ class PackagingTests(unittest.TestCase):
                 if relative != "SKILL.md":
                     self.assertEqual(data, (self.package / relative).read_bytes())
 
+    def test_root_import_can_be_read_without_a_wrapper_directory(self):
+        output = self.root / "out"
+        manifest = module.build(self.package, output)
+        with zipfile.ZipFile(output / module.IMPORT_ARCHIVE) as archive:
+            self.assertEqual(set(archive.namelist()), set(module.FILES))
+            metadata = module.yaml.safe_load(archive.read("SKILL.md").decode("utf-8").split("---\n", 2)[1])
+            for key in ("version", "display_name", "display_name_en", "description_zh", "description_en"):
+                self.assertIsInstance(metadata[key], str)
+                self.assertTrue(metadata[key].strip())
+            for relative, digest in manifest["variants"]["root_import"]["files"].items():
+                self.assertEqual(hashlib.sha256(archive.read(relative)).hexdigest(), digest)
+            with zipfile.ZipFile(output / module.COMPATIBLE_ARCHIVE) as wrapped:
+                for relative in module.FILES:
+                    self.assertEqual(archive.read(relative), wrapped.read(module.NAME + "/" + relative))
+            self.assertEqual(archive.read("DISCLAIMER.md"), (ROOT / "DISCLAIMER.md").read_bytes())
+
+    def test_root_import_relative_links_resolve_after_extraction(self):
+        output = self.root / "out"
+        module.build(self.package, output)
+        extracted = self.root / "extracted"
+        with zipfile.ZipFile(output / module.IMPORT_ARCHIVE) as archive:
+            archive.extractall(extracted)
+        module.validate(extracted)
+        module.validate_compatible_entry((extracted / "SKILL.md").read_text(encoding="utf-8"))
+
     def test_each_missing_importer_field_is_rejected(self):
         original, body = module.parse_entry(module.compatible_entry(self.package).decode("utf-8"))
         for key in module.IMPORTER_FIELDS:

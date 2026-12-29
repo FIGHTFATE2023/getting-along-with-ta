@@ -2,7 +2,7 @@
 name: getting-along-with-ta
 description: 帮助用户回复伴侣、家人、朋友、同事、上级或客户，表达需求、拒绝、道歉、设边界和处理关系冲突；按行为证据识别风险并准备下一步。用户只分享日常或想倾诉时不强行分析。
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # 如何与 Ta 相处

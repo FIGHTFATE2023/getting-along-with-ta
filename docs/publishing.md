@@ -2,12 +2,16 @@
 
 项目导出包不含 `.git/`，因此不携带原仓库地址、提交历史、提交者邮箱或本机 Git 凭据。它包含源码、项目安装副本、文档、测试及构建好的安装包，不包含 `.codex/config.toml`、缓存或实际个人资料。
 
+## 用于 Skill 平台从 Git 导入
+
+如果平台按仓库根目录查找 `SKILL.md`，请使用 `dist/getting-along-with-ta.import.zip`，解压后直接上传其中的文件到新仓库根目录。根目录应同时能看到 `SKILL.md`、`DISCLAIMER.md`、`references/`、`assets/` 和 `agents/`。不要上传 ZIP 文件本身或额外套一层目录。下面的完整项目上传方式用于开发维护，不能替代这个根目录入口。
+
 ## 网页上传
 
 1. 用目标账号登录 GitHub，新建一个仓库，名称可自行选择。
 2. 解压项目导出包，进入最外层项目目录。
 3. 在新仓库选择上传文件，将目录内的项目文件上传。要带上 `.agents`、`.codex/config.example.toml`、`.gitignore` 和 `.gitattributes` 等隐藏项目文件；不要上传外层 ZIP 代替源码。
-4. 提交后确认仓库首页能显示 README，`dist/` 中能找到标准包、兼容包和完整文本版。
+4. 提交后确认仓库首页能显示 README，`dist/` 中能找到三个安装包、完整文本版和校验清单。
 
 ## 使用 Git 上传
 
